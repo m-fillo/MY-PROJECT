@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FC Fillo</title>
+  <meta name="description" content="FC Fillo — scouting, contracts and player development">
+  <!-- make sure your stylesheet is here -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="FC Fillo home">
+       <img src="images/FILLO.jpg" alt="FC FILLO" class="brand-img"style="height:70px; width:auto;">
+      </a>
+<nav class="main-nav">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Players</a>
+        <a href="#">Contact</a>
+      </nav>
+</nav>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="page-layout">
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>FC Fillo</h1>
+        <p>The Agents Department leads re-regulation of the football agent industry.</p>
+        <a class="btn primary" href="#">Contact Us</a>
+        <a href="create_player.html" class="btn primary">Create Player</a>
+      </div>
+    </section>
+
+<section class="services services-video">
+  <div class="container">
+  <video class="services-bg" autoplay muted loop>
+    <source src="images/services.mp4" type="video/mp4">
+  </video>
+      <h2>Our Services</h2>
+      <div class="grid three">
+        <div class="card"><h3>Scouting</h3><p>Find talent nationwide.</p></div>
+        <div class="card"><h3>Contracts</h3><p>Negotiate smart deals.</p></div>
+        <div class="card"><h3>Career Development</h3><p>Training & exposure plans.</p></div>
+      </div>
+    </section>
+
+    <section class="players container">
+  <h2>Featured Players</h2>
+
+  <div class="grid three">
+    <div class="card">
+      <img src="images/player1.jpg" class="player-img">
+      <h4>Player One</h4>
+      <p>Defender • FC Fillo</p>
+    </div>
+
+    <div class="card">
+      <img src="images/player2.jpg" class="player-img">
+      <h4>Player Two</h4>
+      <p>Midfielder • FC Fillo</p>
+    </div>
+
+    <div class="card">
+      <img src="images/player3.jpg" class="player-img">
+      <h4>Player Three</h4>
+      <p>Striker • FC Fillo</p>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Contact</strong><br/>+232-75-54-11-28<br/>contact@fcfillo.com</div>
+      <div><strong>Quick Links</strong><br/>Home • About • Services</div>
+      <div><strong>Follow</strong><br/>Facebook  Twitter  Instagram </div>
+    </div>
+    <div class="copyright">LAHAI ID               FILLO ID                           MUSSAIAH ID.</div>
+  </footer>
+
+  <script>
+  // Fixed script — uses backticks and targets .player-list
+  async function loadPlayers() {
+    try {
+      const res = await fetch('api/players_list.php');
+      const players = await res.json();
+      const container = document.querySelector('.player-list');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!players || players.length === 0) {
+        container.innerHTML = '<div class="player card">No players yet.</div>';
+        return;
+      }
+      players.forEach(p => {
+        const d = document.createElement('div');
+        d.className = 'player card';
+        d.innerHTML = <h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.position||'')} • ${escapeHtml(p.club||'')}</p>;
+        container.appendChild(d);
+      });
+    } catch (e) {
+      console.error('loadPlayers error', e);
+    }
+  }
+
+  // small helper to avoid broken HTML
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  document.addEventListener('DOMContentLoaded', loadPlayers);
+  </script>
+</body>
+</html>

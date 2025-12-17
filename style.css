@@ -1,0 +1,176 @@
+/* ===== RESET AND BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #222;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: #0b9112;
+  color: white;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+.img {
+  font-weight: 40;
+  font-size: 1rem;
+  height: auto;
+}
+.main-nav a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+.btn.primary {
+  background: #770404;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
+}
+.btn.login {
+  background: #fff;
+  color: #0b6791;
+  font-weight: 700;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  background:
+    linear-gradient(rgba(11, 61, 145, 0.6), rgba(11, 61, 145, 0.6)),
+    url("../images/football.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+}
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+.hero p {
+  margin-bottom: 12px;
+}
+
+/* ===== SERVICES & PLAYERS ===== */
+.services h2,
+.players h2 {
+  margin: 30px 0 16px;
+  text-align: left;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid.three {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.card {
+  background: #058305;
+  color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: #058305;
+  color: #ddd;
+  padding: 20px 0 10px;
+  margin-top: 30px;
+}
+.footer-inner {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+}
+.footer-inner div {
+  min-width: 180px;
+}
+footer .copyright {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9rem;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .main-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero {
+    padding: 40px 0;
+  }
+}
+.services-video {
+  position: relative;
+  width: 100%;
+  padding: 50px 0;
+  overflow: hidden;
+}
+
+.services-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 150%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.35;
+  
+}
+.player-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}

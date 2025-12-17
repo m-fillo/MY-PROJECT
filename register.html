@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — FC Fillo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* tiny form styles to keep it readable */
+    .auth { max-width:400px;margin:40px auto;padding:20px;border:1px solid #5a0606;border-radius:8px;background:#fff }
+    .auth h2 { margin-bottom:12px }
+    .auth input{ width:100%; padding:10px;margin:8px 0;border:1px solid #145e05;border-radius:6px }
+    .auth button{ padding:10px 14px;border-radius:6px;cursor:pointer }
+    .small { font-size:0.9rem;margin-top:10px }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="auth">
+      <h2>Create account</h2>
+
+      <form action="/fc_fillo/api/register.php" method="post" autocomplete="off">
+        <input name="name" placeholder="Full name" required autocomplete="off">
+        <input name="email" type="email" placeholder="Email address" required autocomplete="off">
+        <input name="password" type="password" placeholder="Password (min 6 chars)" required autocomplete="new-password">
+        <button type="submit">Register</button>
+      </form>
+
+      <div class="small">
+        Already have an account? <a href="/fc_fillo/login.html">Login</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
